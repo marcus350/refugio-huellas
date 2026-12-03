@@ -51,12 +51,18 @@
             <p>Cada perfil incluye su personalidad y necesidades para ayudarte a encontrar una compañía compatible con tu hogar y tu forma de vida.</p>
         </section>
 
-        <section class="pet-catalog" aria-label="Mascotas disponibles para adopción">
-            <article data-aos="flip-up" class="pet-card profile-card">
+        <div class="pet-search">
+            <label for="petSearch">Buscar por nombre o especie</label>
+            <input id="petSearch" type="search" aria-controls="petCatalog" placeholder="Ej.: Luna, perro o gato">
+            <p id="petSearchStatus" class="pet-search-status" role="status" aria-live="polite" hidden></p>
+        </div>
+
+        <section class="pet-catalog" id="petCatalog" aria-label="Mascotas disponibles para adopción">
+            <article data-aos="flip-up" class="pet-card profile-card" data-species="perro">
                 <div class="pet-photo pet-one"><img src="../assets/Luna_golden.jpg" alt="Luna, perra golden retriever" class="pet-image"></div>
                 <div class="pet-info"><span class="pet-status">Disponible</span><h3>Luna</h3><p>Perra juguetona, sociable y fanática de los paseos largos.</p><span>Adulta · 4 años · Mediana</span><a href="./contacto.html" class="text-link">Me interesa Luna</a></div>
             </article>
-            <article data-aos="flip-up" class="pet-card profile-card">
+            <article data-aos="flip-up" class="pet-card profile-card" data-species="gato">
                 <div class="pet-photo pet-two"><img src="../assets/Toby_atigrado.jpg" alt="Toby, gato atigrado" class="pet-image"></div>
                 <div class="pet-info">
                     <span class="pet-status">Disponible</span>
@@ -66,7 +72,7 @@
                     <a href="./contacto.html" class="text-link">Me interesa Toby</a>
                 </div>
             </article>
-            <article data-aos="flip-up" class="pet-card profile-card">
+            <article data-aos="flip-up" class="pet-card profile-card" data-species="perro">
                 <div class="pet-photo pet-three" role="img" aria-label="Bruno, perro mestizo">
                     <img src="../assets/Bruno_mestizo.jpg" alt="Bruno, perro mestizo" class="pet-image">
                 </div>
@@ -78,7 +84,7 @@
                     <a href="./contacto.html" class="text-link">Me interesa Bruno</a>
                 </div>
             </article>
-            <article data-aos="flip-up" class="pet-card profile-card">
+            <article data-aos="flip-up" class="pet-card profile-card" data-species="perro">
                 <div class="pet-photo pet-four" role="img" aria-label="Mora, perra negra">
                     <img src="../assets/Mora_negra.jpg" alt="Mora, perra negra" class="pet-image">
                 </div>
@@ -90,7 +96,7 @@
                     <a href="./contacto.html" class="text-link">Me interesa Mora</a>
                 </div>
             </article>
-            <article data-aos="flip-up" class="pet-card profile-card">
+            <article data-aos="flip-up" class="pet-card profile-card" data-species="gato">
                 <div class="pet-photo pet-five" role="img" aria-label="Simón, gato blanco y naranja">
                     <img src="../assets/Simon_naranja.jpg" alt="Simón, gato blanco y naranja" class="pet-image">
                 </div>
@@ -102,7 +108,7 @@
                     <a href="./contacto.html" class="text-link">Me interesa Simón</a>
                 </div>
             </article>
-            <article data-aos="flip-up" class="pet-card profile-card">
+            <article data-aos="flip-up" class="pet-card profile-card" data-species="perro">
                 <div class="pet-photo pet-six" role="img" aria-label="Olivia, perra pequeña">
                     <img src="../assets/Olivia_pequenia.jpg" alt="Olivia, perra pequeña" class="pet-image">
                 </div>
@@ -114,7 +120,7 @@
                     <a href="./contacto.html" class="text-link">Me interesa Olivia</a>
                 </div>
             </article>
-            <article data-aos="flip-up" class="pet-card profile-card">
+            <article data-aos="flip-up" class="pet-card profile-card" data-species="perro">
                 <div class="pet-photo pet-seven" role="img" aria-label="Rocco, perro marrón">
                     <img src="../assets/Rocco_grande.jpg" alt="Rocco, perro marrón grande" class="pet-image">
                 </div>
@@ -126,7 +132,7 @@
                     <a href="./contacto.html" class="text-link">Me interesa Rocco</a>
                 </div>
             </article>
-            <article data-aos="flip-up" class="pet-card profile-card">
+            <article data-aos="flip-up" class="pet-card profile-card" data-species="gato">
                 <div class="pet-photo pet-eight" role="img" aria-label="Nina, gata gris">
                     <img src="../assets/Nina_gris.jpg" alt="Nina, gata gris" class="pet-image">
                 </div>
@@ -138,7 +144,7 @@
                     <a href="./contacto.html" class="text-link">Me interesa Nina</a>
                 </div>
             </article>
-            <article data-aos="flip-up" class="pet-card profile-card">
+            <article data-aos="flip-up" class="pet-card profile-card" data-species="perro">
                 <div class="pet-photo pet-nine" role="img" aria-label="Coco, perro blanco">
                     <img src="../assets/Coco_blanco.jpg" alt="Coco, perro blanco" class="pet-image">
                 </div>
@@ -150,7 +156,7 @@
                     <a href="./contacto.html" class="text-link">Me interesa Coco</a>
                 </div>
             </article>
-            <article data-aos="flip-up" class="pet-card profile-card">
+            <article data-aos="flip-up" class="pet-card profile-card" data-species="perro">
                 <div class="pet-photo pet-ten" role="img" aria-label="Frida, perra atigrada">
                     <img src="../assets/Frida_atigrada.jpg" alt="Frida, perra atigrada" class="pet-image">
                 </div>
@@ -162,7 +168,7 @@
                     <a href="./contacto.html" class="text-link">Me interesa Frida</a>
                 </div>
             </article>
-            <article data-aos="flip-up" class="pet-card profile-card">
+            <article data-aos="flip-up" class="pet-card profile-card" data-species="gato">
                 <div class="pet-photo pet-eleven" role="img" aria-label="Milo, gato naranja">
                     <img src="../assets/Milo_naranja.jpg" alt="Milo, gato naranja" class="pet-image">
                 </div>
@@ -174,7 +180,7 @@
                     <a href="./contacto.html" class="text-link">Me interesa Milo</a>
                 </div>
             </article>
-            <article data-aos="flip-up" class="pet-card profile-card">
+            <article data-aos="flip-up" class="pet-card profile-card" data-species="perro">
                 <div class="pet-photo pet-twelve" role="img" aria-label="Canela, perra color canela">
                     <img src="../assets/Canela.jpg" alt="Canela, perra color canela" class="pet-image">
                 </div>

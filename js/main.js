@@ -1,5 +1,89 @@
 
 (() => {
+    const botonVolverArriba = document.createElement('button');
+    botonVolverArriba.type = 'button';
+    botonVolverArriba.className = 'back-to-top';
+    botonVolverArriba.textContent = '↑';
+    botonVolverArriba.setAttribute('aria-label', 'Volver arriba');
+    document.body.append(botonVolverArriba);
+
+    const actualizarVisibilidad = () => {
+        botonVolverArriba.classList.toggle('is-visible', window.scrollY > 300);
+    };
+
+    window.addEventListener('scroll', actualizarVisibilidad, { passive: true });
+    actualizarVisibilidad();
+
+    botonVolverArriba.addEventListener('click', () => {
+        const prefiereMovimientoReducido = window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        ).matches;
+
+        window.scrollTo({
+            top: 0,
+            behavior: prefiereMovimientoReducido ? 'auto' : 'smooth'
+        });
+    });
+})();
+
+(() => {
+    const buscadorMascotas = document.getElementById('petSearch');
+    const catalogoMascotas = document.getElementById('petCatalog');
+    const estadoBusqueda = document.getElementById('petSearchStatus');
+
+    if (!buscadorMascotas || !catalogoMascotas || !estadoBusqueda) {
+        return;
+    }
+
+    const tarjetasMascotas = Array.from(
+        catalogoMascotas.querySelectorAll('.profile-card')
+    );
+    const normalizar = (texto) => texto
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLocaleLowerCase('es');
+    const actualizarAnimaciones = () => {
+        if (window.AOS && typeof window.AOS.refresh === 'function') {
+            window.AOS.refresh();
+        }
+    };
+
+    buscadorMascotas.addEventListener('input', () => {
+        const consulta = normalizar(buscadorMascotas.value.trim());
+        let coincidencias = 0;
+
+        tarjetasMascotas.forEach((tarjeta) => {
+            const nombre = normalizar(
+                tarjeta.querySelector('h3')?.textContent || ''
+            );
+            const especie = normalizar(tarjeta.dataset.species || '');
+            const coincide = !consulta ||
+                nombre.includes(consulta) ||
+                especie.includes(consulta);
+
+            tarjeta.hidden = !coincide;
+            coincidencias += Number(coincide);
+        });
+
+        if (!consulta) {
+            estadoBusqueda.hidden = true;
+            estadoBusqueda.textContent = '';
+            actualizarAnimaciones();
+            return;
+        }
+
+        estadoBusqueda.hidden = false;
+        estadoBusqueda.textContent = coincidencias
+            ? `${coincidencias} ${coincidencias === 1
+                ? 'mascota encontrada.'
+                : 'mascotas encontradas.'}`
+            : `No encontramos mascotas para "${buscadorMascotas.value.trim()}".`;
+
+        actualizarAnimaciones();
+    });
+})();
+
+(() => {
     const formContacto = document.getElementById('formContacto');
     const mensajeExito = document.getElementById('mensajeExito');
     const campoNombre = document.getElementById('nombre');
